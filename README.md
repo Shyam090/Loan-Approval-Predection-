@@ -1,105 +1,100 @@
-# 🏦 Loan Approval Prediction using Machine Learning
+# Loan Approval Prediction using Machine Learning
 
-A Machine Learning classification project that predicts whether a loan application will be **Approved** or **Rejected** based on applicant demographic, income, loan, and credit-history information.
+A supervised machine learning classification project that predicts whether a loan application is likely to be approved or rejected using applicant, income, loan, and credit-history attributes.
 
-The project implements a complete machine learning pipeline including data preprocessing, exploratory data analysis, feature engineering, categorical encoding, class-imbalance handling, model training, and performance evaluation.
+## Project overview
 
----
+Loan approval decisions involve several applicant attributes. This project explores how classification models can learn patterns from historical loan application data and compares multiple approaches.
 
-## 📌 Project Overview
+**Problem type:** Binary classification  
+**Target:** `Loan_Status` (approved / rejected)
 
-Loan approval is an important decision in the banking and financial sector. Manual evaluation of loan applications can be time-consuming and difficult to perform consistently at scale.
+## Dataset
 
-This project uses historical loan application data to build a supervised machine learning classification system that can predict the loan approval status of an applicant.
+The project README describes a dataset with **614 records and 13 attributes**.
 
-The project compares three classification algorithms:
+| Feature | Description |
+|---|---|
+| Loan_ID | Application identifier |
+| Gender | Applicant gender |
+| Married | Marital status |
+| Dependents | Number of dependents |
+| Education | Education level |
+| Self_Employed | Employment status |
+| ApplicantIncome | Applicant income |
+| CoapplicantIncome | Co-applicant income |
+| LoanAmount | Requested loan amount |
+| Loan_Amount_Term | Repayment term |
+| Credit_History | Credit history indicator |
+| Property_Area | Property area |
+| Loan_Status | Target label |
+
+## Machine learning workflow
+
+1. Load and inspect the dataset.
+2. Explore distributions and relationships using EDA.
+3. Handle missing values.
+4. Engineer a combined `Total_Income` feature.
+5. Transform skewed numerical features where appropriate.
+6. Encode categorical variables.
+7. Address class imbalance using random oversampling.
+8. Train and compare classification models.
+9. Evaluate using accuracy, precision, recall, and F1-score.
+
+```text
+Loan Dataset
+     |
+     v
+EDA & Data Cleaning
+     |
+     v
+Feature Engineering
+     |
+     v
+Encoding & Preprocessing
+     |
+     v
+Class-Imbalance Handling
+     |
+     v
+Model Training
+     |
+     v
+Evaluation & Comparison
+```
+
+## Models explored
 
 - Logistic Regression
 - Decision Tree
 - Random Forest
 
-Among the evaluated models, **Random Forest achieved 87.68% test accuracy** on the resampled test dataset.
+The existing project notes report **87.68% accuracy for Random Forest on a resampled test dataset**. Treat this as the project's reported result, not as a verified estimate of real-world performance. For a reliable final metric, split the data before applying oversampling, fit preprocessing/resampling only on training data (ideally through an imbalanced-learn pipeline), and evaluate once on an untouched, stratified test set. Also compare precision, recall, F1-score, and the confusion matrix.
+
+## Repository contents
+
+- [Loan_Approval_Prediction (1).ipynb](./Loan_Approval_Prediction%20(1).ipynb) — project notebook
+- [README.md](./README.md) — project documentation
+
+## Run the notebook
+
+1. Clone or download this repository.
+2. Open the notebook in Jupyter Notebook or Google Colab.
+3. Install the Python libraries imported by the notebook if they are not already available.
+4. Run the cells in order and review the evaluation output.
+
+## Skills demonstrated
+
+Python · Data preprocessing · Exploratory Data Analysis · Feature Engineering · Classification · Imbalanced Data Handling · Model Evaluation · Scikit-learn
+
+## Future improvements
+
+- Add a `requirements.txt` with tested package versions.
+- Add a clear train/validation/test evaluation protocol.
+- Report per-class precision, recall, F1-score, and confusion matrix.
+- Add model explainability and a reproducible prediction example.
+- Consider a small demo only after validating the final model.
 
 ---
 
-## 🎯 Objectives
-
-- Analyze historical loan application data.
-- Clean and preprocess the dataset.
-- Handle missing values.
-- Perform Exploratory Data Analysis (EDA).
-- Identify and handle skewed numerical features.
-- Create a `Total_Income` feature.
-- Encode categorical variables.
-- Handle class imbalance using Random Oversampling.
-- Train multiple classification models.
-- Compare model performance using:
-  - Accuracy
-  - Precision
-  - Recall
-  - F1-Score
-
----
-
-## 📊 Dataset
-
-The project uses the **Loan Prediction Dataset** containing:
-
-- **614 records**
-- **13 attributes**
-
-### Main Features
-
-| Feature | Description |
-|---|---|
-| Loan_ID | Unique loan application identifier |
-| Gender | Applicant gender |
-| Married | Marital status |
-| Dependents | Number of dependents |
-| Education | Applicant education level |
-| Self_Employed | Employment status |
-| ApplicantIncome | Applicant's income |
-| CoapplicantIncome | Co-applicant's income |
-| LoanAmount | Requested loan amount |
-| Loan_Amount_Term | Loan repayment term |
-| Credit_History | Applicant's credit history |
-| Property_Area | Property location |
-| Loan_Status | Loan approval status |
-
-### Target Variable
-
-`Loan_Status`
-
-- `Approved`
-- `Rejected`
-
----
-
-## 🔄 Machine Learning Workflow
-
-```text
-Raw Dataset
-     ↓
-Data Loading
-     ↓
-Data Exploration
-     ↓
-Missing Value Handling
-     ↓
-Exploratory Data Analysis
-     ↓
-Feature Engineering
-     ↓
-Log Transformation
-     ↓
-Categorical Encoding
-     ↓
-Class Imbalance Handling
-     ↓
-Train-Test Split
-     ↓
-Model Training
-     ↓
-Model Evaluation
-     ↓
-Model Comparison
+Built as a machine learning practice project.
